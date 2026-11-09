@@ -1,0 +1,18 @@
+# Shared base style; typography and layout overrides live in plot_settings.py.
+text.usetex: True  # use latex for all text handling. The following fonts
+mathtext.fontset: cm  # Should be 'dejavusans' (default),
+axes.titlesize:     medium   # font size of the axes title
+axes.labelsize:     medium  # font size of the x and y labels
+axes.prop_cycle: cycler('color', ['tab:red','tab:blue','tab:green','tab:orange','tab:purple',])
+xtick.labelsize:     small  # font size of the tick labels
+ytick.labelsize:     small  # font size of the tick labels
+legend.fontsize:      medium
+figure.figsize:     5.6, 1.68   # figure size in inches
+figure.dpi:         300       # figure dots per inch
+figure.subplot.wspace: 0.0    # the amount of width reserved for space between subplots,
+figure.subplot.hspace: 0.1    # the amount of height reserved for space between subplots,
+image.composite_image: True  # When True, all the images on a set of axes are
+savefig.format:    pdf         # {png, ps, pdf, svg}
+savefig.bbox:      tight    # {tight, standard}
+savefig.pad_inches:  0.01       # padding to be used, when bbox is set to 'tight'
+savefig.transparent: True     # whether figures are saved with a transparent

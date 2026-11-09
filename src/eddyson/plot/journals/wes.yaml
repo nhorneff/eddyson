@@ -1,0 +1,10 @@
+name: wind_energy_science
+dimensions:
+  text_width_pt: 503
+  column_width_pt: 241.8
+font_size: 8
+rc_params:
+  text.usetex: true
+  font.family: serif
+  font.serif: [Times, STIXGeneral, DejaVu Serif]
+  mathtext.fontset: stix

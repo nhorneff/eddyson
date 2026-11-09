@@ -22,6 +22,6 @@ python -m pytest
 ```
 
 CPU energy measurements use readable Linux powercap/RAPL counters. GPU
-measurements need an NVIDIA driver with NVML support. These are only needed
+measurements need an NVIDIA driver with `nvidia-smi` power telemetry. These are only needed
 when using the corresponding meters.
 
