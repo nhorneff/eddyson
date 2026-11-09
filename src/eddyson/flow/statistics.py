@@ -2,6 +2,15 @@
 import numpy as np
 
 
+def time_weights(times):
+    """Trapezoidal averaging weights for strictly increasing physical seconds."""
+    times = np.asarray(times, dtype=float)
+    if times.ndim != 1 or len(times) < 2 or not np.isfinite(times).all() or np.any(np.diff(times) <= 0):
+        raise ValueError("Need at least two finite, strictly increasing sample times")
+    intervals = np.diff(times)
+    return np.r_[intervals[0], intervals[:-1] + intervals[1:], intervals[-1]] / (2*(times[-1]-times[0]))
+
+
 def relative_difference_percent(value, reference):
     """Signed percentage relative to the reference; undefined for an exactly zero reference."""
     return 100 * (value - reference) / reference if reference != 0 else None

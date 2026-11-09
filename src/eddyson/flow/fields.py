@@ -20,6 +20,25 @@ def compute_turbulent_kinetic_energy(vx_var, vy_var, vz_var):
     return 0.5 * (vx_var + vy_var + vz_var)
 
 
+def tke_from_samples(velocity, times=None):
+    """Resolved TKE from velocity samples shaped (time, ..., 3), in m²/s².
+
+    Without times every snapshot has equal weight. Physical times use
+    trapezoidal averaging. Missing spatial samples remain NaN.
+    """
+    from .statistics import time_weights
+
+    velocity = np.asarray(velocity, dtype=float)
+    if velocity.ndim < 2 or len(velocity) < 2 or velocity.shape[-1] != 3:
+        raise ValueError("Need at least two snapshots with three velocity components")
+    weights = None if times is None else time_weights(times)
+    if weights is not None and len(weights) != len(velocity):
+        raise ValueError("Provide one time for every velocity snapshot")
+    mean = np.average(velocity, axis=0, weights=weights)
+    variance = np.average((velocity - mean)**2, axis=0, weights=weights)
+    return .5 * variance.sum(axis=-1)
+
+
 def compute_normal_vorticity(
     plane_kind: str,
     coord_a,
