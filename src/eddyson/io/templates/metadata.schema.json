@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generic simulation run record",
+  "type": "object",
+  "required": ["schema_version", "config", "run", "performance"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "config": {"type": "object"},
+    "run": {
+      "type": "object",
+      "required": ["run_id", "solver", "status"],
+      "properties": {
+        "run_id": {"type": ["string", "null"]},
+        "solver": {"type": ["string", "null"]},
+        "status": {"enum": ["not_started", "running", "completed", "failed"]}
+      }
+    },
+    "resolved": {"type": "object"},
+    "performance": {"type": "object"},
+    "software": {"type": "object"}
+  }
+}

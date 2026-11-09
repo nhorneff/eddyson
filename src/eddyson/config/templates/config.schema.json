@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generic analysis configuration",
+  "type": "object",
+  "required": ["version", "data"],
+  "properties": {
+    "version": {"const": 1},
+    "run": {"type": "object"},
+    "data": {
+      "type": "object",
+      "required": ["input", "output"],
+      "properties": {"input": {"type": "string"}, "output": {"type": "string"}}
+    },
+    "analysis": {"type": "object"},
+    "plot": {"type": "object"},
+    "performance": {"type": "object"},
+    "solver": {"type": "object"}
+  }
+}

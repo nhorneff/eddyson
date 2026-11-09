@@ -4,6 +4,8 @@ import numpy as np
 import pytest
 
 from eddyson.config.yaml import dump_yaml, find_value, flatten, read_yaml, template
+from eddyson.config.yaml import validate
+from eddyson.config.schema import schema
 from eddyson.io.files import remove_directory, remove_directory_contents
 from eddyson.io.json import read_json, write_json
 from eddyson.io.metadata import read_run_metadata, run_metadata
@@ -48,6 +50,16 @@ def test_results_roundtrip(tmp_path):
     path = tmp_path / "results.json"
     write_results(path, {"tke": np.array([1., 2.])}, units={"tke": "m^2/s^2"}, sources=[tmp_path])
     assert read_results(path)["values"]["tke"] == [1., 2.]
+    validate(read_results(path), schema("results"))
+
+
+def test_generic_templates_validate_and_metadata_captures_a_detached_input(tmp_path):
+    validate(read_yaml(template()), schema())
+    values = {"solver": {"method": "example"}}
+    record = run_metadata(tmp_path / "meta.json", values, solver="example", run_id="one", scope="run")
+    values["solver"]["method"] = "changed"
+    assert record.record["config"]["solver"]["method"] == "example"
+    validate(record.record, schema("metadata"))
 
 
 def test_cleanup_stays_inside_selected_run_and_retains_requested_files(tmp_path):

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Analysis results",
+  "type": "object",
+  "required": ["schema_version", "values", "units", "sources"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "values": {"type": "object"},
+    "units": {"type": "object", "additionalProperties": {"type": "string"}},
+    "sources": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,6 +1,7 @@
 """Versioned run records and readers for earlier solver output layouts."""
 
 from datetime import datetime
+from copy import deepcopy
 from pathlib import Path
 import platform
 from time import perf_counter
@@ -19,7 +20,7 @@ class run_metadata:
     def __init__(self, path, config, *, solver, run_id, scope, software=None):
         self.path = Path(path) if path is not None else None
         self.started = perf_counter()
-        document = read_yaml(config) if isinstance(config, str) else config
+        document = read_yaml(config) if isinstance(config, str) else deepcopy(config)
         self.record = {
             "schema_version": 1,
             "config": document,
