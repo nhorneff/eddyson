@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eddyson"
+version = "0.1.0"
+description = "Readers, analysis, figures, and performance measurements for flow simulations."
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "PyYAML"]
+
+[project.optional-dependencies]
+plot = ["matplotlib", "pyvista", "Pillow", "scipy"]
+hawc2 = ["wetb", "pandas"]
+gpu = ["nvidia-ml-py"]
+validation = ["jsonschema"]
+dev = ["pytest", "setuptools", "wheel"]
+all = ["matplotlib", "pyvista", "Pillow", "scipy", "wetb", "pandas", "nvidia-ml-py", "jsonschema"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eddyson = ["config/templates/*.yaml", "config/templates/*.json", "io/templates/*.json", "plot/assets/*.json", "plot/assets/*.mplstyle", "plot/journals/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
