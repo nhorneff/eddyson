@@ -210,8 +210,9 @@ def cache_snapshot(directory, step, geometry, options, *, level, spacing, prefix
         for path in (directory / "fields").glob(f"{prefix}_bin_ID_*_t_{step}.vtk.pvtu"):
             path.unlink()
 
-def plot_gif_frame(frame_runs, options, output_path, index, relative_time, quantities):
-    """Render one or two model rows; each volume is released before the next."""
+def plot_gif_frame(frame_runs, options, output_path, index, relative_time, quantities, *,
+                   show_row_labels=True, show_time=True):
+    """Render model rows with optional labels/time; release each volume before the next."""
     import matplotlib.pyplot as plt
     from matplotlib.cm import ScalarMappable
     from matplotlib.colors import Normalize
@@ -237,8 +238,8 @@ def plot_gif_frame(frame_runs, options, output_path, index, relative_time, quant
     if images:
         ncols = len({run["tip_speed_ratio"] for run in frame_runs})
         nrows = len(images) // ncols
-        row_labels = [frame_runs[row * ncols].get("label", "rotor").replace("_", " ").capitalize()
-                     for row in range(nrows)]
+        row_labels = ([frame_runs[row * ncols].get("label", "rotor").replace("_", " ").capitalize()
+                       for row in range(nrows)] if show_row_labels else [])
         fig, axes, colorbar = image_gif_figure(nrows, ncols, options["image_size"], row_labels=row_labels, width=options.get("width"))
         try:
             for ax, image, run in zip(axes.flat, images, frame_runs):
@@ -247,7 +248,8 @@ def plot_gif_frame(frame_runs, options, output_path, index, relative_time, quant
                 ax.imshow(image)
                 caption = dict(transform=ax.transAxes, bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=0.5))
                 ax.text(0.03, 0.96, f"$\\lambda$ = {run['tip_speed_ratio']:g}", va="top", **caption)
-                ax.text(0.03, 0.04, f"t = {run['time']:.3f} s", va="bottom", **caption)
+                if show_time:
+                    ax.text(0.03, 0.04, f"t = {run['time']:.3f} s", va="bottom", **caption)
                 ax.set(xticks=[], yticks=[])
             fig.colorbar(ScalarMappable(norm=Normalize(*options["velocity_range"]), cmap=velocity_colormap),
                          cax=colorbar, ticks=np.linspace(*options["velocity_range"], plot_settings.gif_colorbar_ticks),
