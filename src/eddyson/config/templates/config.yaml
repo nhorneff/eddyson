@@ -1,0 +1,21 @@
+# Generic analysis settings. Paths are supplied by the calling project.
+version: 1
+run:
+  name: example
+data:
+  input: data/raw/example
+  output: data/post/example
+analysis:
+  start: null
+  end: null
+  quantities: [velocity, tke, pressure, qcriterion]
+plot:
+  journal: wes
+  colormap: asmuth
+  formats: [png, pdf]
+performance:
+  sample_interval_s: 1.0
+  cpu: false
+  gpu: false
+# Solver configuration can be supplied independently by the application.
+solver: {}

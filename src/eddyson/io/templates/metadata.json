@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "config": {},
+  "run": {"solver": null, "run_id": null, "status": "not_started"},
+  "resolved": {},
+  "performance": {
+    "measurement_scope": null,
+    "timing": {"t2s_in_s": null},
+    "energy": {"e2s_in_kwh": null, "cpu_e2s_in_kwh": null, "gpu_e2s_in_kwh": null},
+    "sampling": {"power_sample_interval_s": null}
+  },
+  "software": {}
+}
