@@ -1,6 +1,22 @@
 """Read saved timers and compare equivalent simulation work."""
 import numpy as np
 
+
+def read_timings(path):
+    """Read JSON timer samples, including historical Python-literal files."""
+    import ast
+    import json
+    from pathlib import Path
+
+    text = Path(path).read_text(encoding="utf-8")
+    try:
+        samples = json.loads(text)
+    except json.JSONDecodeError:
+        samples = ast.literal_eval(text)
+    if not isinstance(samples, dict):
+        raise ValueError(f"Expected named timing samples in {path}")
+    return samples
+
 def timing_total(timings, category):
     """Missing timers are unavailable, never zero measurements."""
     samples = np.asarray(timings.get(category, []), dtype=float)
