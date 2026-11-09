@@ -33,7 +33,9 @@ were left in place. In particular, pending aeroelastic changes, figure changes,
 case settings, tests, and visualization assets were not folded into this refactor.
 Those edits need to be reconciled with the new package before replacing the
 original working copies. This was a deliberate choice to keep unfinished work
-out of the migration commits.
+out of the migration commits. Some retired notebook-style scripts still reference
+obsolete solver or test helpers from before this work; those need separate case
+modernization before reuse.
 
 ## Journal presets
 
@@ -49,7 +51,7 @@ the calling project. Spawned rotor renderers accept explicit style parameters.
 - The generic YAML template describes analysis and output. It is not a complete
   runnable input for every solver. Applications retain their physical validation,
   presets, and native configuration translation, using shared YAML parsing.
-- Existing YAML/CSV/VTK/JSON field names retain their spelling. New Python names
+- Native YAML/CSV/VTK fields and historical run-record fields retain their spelling. New Python names
   and generic templates are lowercase. `AGENTS.md` keeps its conventional name.
 - Existing metadata readers support the runner's historical versions 1 and 2.
   New generic metadata/results records have their own version-1 schemas. The
@@ -69,6 +71,13 @@ the calling project. Spawned rotor renderers accept explicit style parameters.
   deleted during the migration.
 
 ## Verification
+
+The completed checks cover 48 package tests against the installed wheel,
+702 affected runner tests, and 58 VAWT tests. The wheel contains all modules,
+schemas, templates, the Asmuth asset, and the journal presets. Two runner checks
+specifically cover old flat folders containing both volumes and plane probes,
+and the public snapshot/hub imports used by older scripts.
+
 
 Checks cover analytic Q and vorticity, resolved TKE, pressure scaling, MPI-piece
 discovery, YAML validation, atomic JSON, metadata lifecycle, cleanup boundaries,

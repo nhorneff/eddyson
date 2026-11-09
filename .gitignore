@@ -9,3 +9,5 @@ tests/data/output/
 tests/data/log/
 data/raw/
 
+data/post/
+data/cache/
