@@ -14,7 +14,7 @@ from eddyson.performance.workers import available_cpu_workers
 from eddyson.io.virtualfluids import read_snapshot as load_velocity_field
 from eddyson.flow.fields import compute_qcriterion_field
 from eddyson.plot.animation.layout import image_gif_figure, plane_gif_figure, save_gif_frame
-from eddyson.plot.colors import velocity_colormap as velocity_colormap
+from eddyson.plot.colors import fixed_velocity_range, velocity_colormap
 from eddyson.plot import settings as plot_settings
 
 def synchronized_snapshots(runs, stride=1):
@@ -86,6 +86,50 @@ def velocity_slice(field, center, diameter, axis, offset=0.0):
     plane.points = (plane.points - center) / diameter
     plane["velocity_magnitude"] = np.linalg.norm(plane["velocity"], axis=1)
     return plane
+
+def gif_velocity_range(runs, steps, options, quantity, *, reference_velocity=0.0, sample_count=5):
+    """Fix one range from evenly spaced displayed snapshots of every compared run.
+
+    Read at most five snapshots per run by default, one at a time. Q GIFs use
+    surface speeds; velocity GIFs use their four displayed slices. Compact caches
+    and retained volumes use the same extraction functions as frame rendering.
+    """
+    steps = np.asarray(steps)
+    if quantity not in ("qcriterion", "velocity") or sample_count < 1:
+        raise ValueError("Choose qcriterion or velocity and a positive sample count")
+    if steps.ndim != 2 or steps.shape[1] != len(runs) or not len(steps):
+        raise ValueError("Provide nonempty snapshot steps with one column per run")
+
+    def samples():
+        for run, column in zip(runs, steps.T):
+            available = np.unique(column)
+            indices = np.linspace(0, len(available) - 1, min(sample_count, len(available))).round().astype(int)
+            for step in available[indices]:
+                paths = run["snapshots"][int(step)]
+                cached = Path(paths[0]).suffix == ".vtm"
+                if cached:
+                    dataset = pv.read(paths[0])
+                    keys = ("qcriterion",) if quantity == "qcriterion" else ("z_midplane", "x_0", "x_1", "x_2")
+                    blocks = [dataset[key] for key in keys]
+                else:
+                    field = load_velocity_field(paths)
+                    geometry = run["geometry"]
+                    blocks = ([qcriterion_surface(field, geometry, options, spacing=run["spacing"])]
+                              if quantity == "qcriterion" else
+                              [velocity_slice(field, geometry["center"], 2 * geometry["radius"], 2)] +
+                              [velocity_slice(field, geometry["center"], 2 * geometry["radius"], 0, offset)
+                               for offset in options["downstream_positions"]])
+                for block in blocks:
+                    if block is not None and block.n_points:
+                        yield block["velocity_magnitude"]
+                del blocks
+                if cached:
+                    del dataset
+                else:
+                    del field
+
+    return fixed_velocity_range(samples(), reference_velocity=reference_velocity)
+
 
 def render_surface(surface, geometry, options):
     """Runner-style off-screen rendering with one fixed, parallel camera."""

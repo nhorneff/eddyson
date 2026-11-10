@@ -91,3 +91,20 @@ checkout before updating only their fixtures and expectations in the refactor
 branch. Useful coverage was kept. Full native LES and licensed HAWC2 production
 runs are outside this verification; the extraction is exercised through the
 existing numerical, file-format, mocked-solver, and rendering regressions.
+
+## Fixed animation color scales
+
+`plot.colors.fixed_velocity_range` accepts a stream of speed arrays. It chooses
+zero to the largest per-array 99th percentile or supplied reference speed, adds
+5% headroom, and rounds upward to a readable tick bound. Nonfinite values are
+ignored. A positive reference can supply the scale for empty Q surfaces; wholly
+missing data without a reference is an error. A measured all-zero field uses 0..1.
+Rare values above the robust upper limit saturate the colormap.
+
+`plot.rotor.gif_velocity_range` samples up to five evenly spaced displayed
+snapshots from every compared run, reading one at a time. It uses Q-surface
+speeds for Q GIFs and the displayed slices for velocity GIFs. Call it once before
+building frame jobs and pass the resulting pair as `velocity_range` to every
+frame. Explicit numeric limits remain supported. The plane-animation pipeline
+also computes one range per plane kind across the entire series, rather than
+replacing the range while visiting successive timesteps.

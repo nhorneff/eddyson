@@ -17,6 +17,7 @@ except ImportError:
     tol_colors = None
 
 from eddyson.plot import settings as settings
+from eddyson.plot.colors import fixed_velocity_range
 from eddyson.flow import fields as physics
 from eddyson.io import virtualfluids as read
 from eddyson.io.virtualfluids import _load_plane_group
@@ -301,13 +302,17 @@ class animation_pipeline:
             return False
 
         ranges = {}
-        for (plane_kind, _), frames in grouped.items():
-            vals = [read.to_numpy_array(f[spec["value_key"]]) for f in frames]
+        for plane_kind in sorted({kind for kind, _ in grouped}):
+            vals = [read.to_numpy_array(f[spec["value_key"]])
+                    for (kind, _), frames in grouped.items() if kind == plane_kind for f in frames]
             if spec.get("log_scale", False):
                 vals = [v[np.isfinite(v) & (v > 0.0)] for v in vals if np.any(np.isfinite(v) & (v > 0.0))]
             else:
                 vals = [v[np.isfinite(v)] for v in vals if np.any(np.isfinite(v))]
             if not vals:
+                continue
+            if quantity == "velocity":
+                ranges[plane_kind] = fixed_velocity_range(vals)
                 continue
 
             lo = min(float(np.min(v)) for v in vals)
