@@ -76,6 +76,14 @@ def blade_reference_geometry(source_file, geometry, options):
         mesh.points = points
     bounds = np.column_stack((points.min(axis=0), points.max(axis=0)))
     target, offset, basis, _ = combined_view_camera('isometric', bounds, camera_offset=options.camera_offset)
+    pitch = np.radians(getattr(options, 'blade_pitch_deg', 0.0))
+    if not np.isfinite(pitch):
+        raise ValueError('Blade display pitch must be finite')
+    # Rotate the display, preserving physical coordinates and native chord mappings.
+    rotation = np.array([[np.cos(pitch), -np.sin(pitch), 0.],
+                         [np.sin(pitch), np.cos(pitch), 0.], [0., 0., 1.]])
+    basis = rotation.T @ basis
+    offset = rotation.T @ offset
     if not np.isfinite(options.horizontal_scale) or options.horizontal_scale <= 0:
         raise ValueError('Horizontal screen scale must be finite and positive')
     basis[:, 0] *= options.horizontal_scale
@@ -91,7 +99,9 @@ def blade_reference_geometry(source_file, geometry, options):
     silhouette = vtkPolyDataSilhouette()
     silhouette.SetInputData(mesh)
     silhouette.SetCamera(camera)
+    silhouette.SetDirectionToCameraVector()  # Match the orthographic screen projection.
     silhouette.SetEnableFeatureAngle(False)
+    silhouette.SetBorderEdges(True)  # Keep open trailing-edge seams and root/tip boundaries.
     silhouette.Update()
     outline = pv.wrap(silhouette.GetOutput())
     fractions = np.asarray(options.section_fractions)
@@ -220,9 +230,9 @@ def plot_aeroelastic_snapshot(field_files, actuator_nodes, structural_nodes, out
         handles.extend(Line2D([], [], linestyle='None') for _ in range(padding))
         labels.extend([''] * padding)
         fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
-                   ncols=options.legend_columns, frameon=False)
-        scale_label = options.scale_label.format(scale=options.horizontal_scale)
-        fig.suptitle(f't = {time:.2f} s; {options.frame_label}; {scale_label}', y=.99)
+                   ncols=options.legend_columns,
+                   columnspacing=getattr(options, 'legend_columnspacing', plt.rcParams['legend.columnspacing']),
+                   frameon=False)
         output_file = Path(output_file)
         output_file.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(output_file, bbox_inches=None)

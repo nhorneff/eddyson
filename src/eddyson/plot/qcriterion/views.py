@@ -103,6 +103,7 @@ def create_qcriterion_figure(view_frames, row_views, labels, *, options, setting
         row_aspects=aspects, row_gap=options.row_gap, subplot_height=options.subplot_height,
         subplot_gap=options.subplot_gap, subplot_margins=options.subplot_margins,
         colorbar_gap=options.colorbar_gap, colorbar_width=options.colorbar_width,
+        colorbar_inset=getattr(options, 'colorbar_inset', None),
         edges=edges, label=colorbar_label)
     return fig, axes_grid
 

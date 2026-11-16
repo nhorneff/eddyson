@@ -164,7 +164,7 @@ def layout_comparison(fig, axes_grid, mappable, *, settings, figure_width,
                       subplot_aspect, edges, label, subplot_height=None, coordinate_labels=False,
                       subplot_gap=None, colorbar_format=None, subplot_margins=None,
                       colorbar_gap=0.12, colorbar_width=0.10, row_aspects=None, row_gap=None,
-                      row_colorbars=None, equal_scaling=True):
+                      row_colorbars=None, equal_scaling=True, colorbar_inset=None):
     """Use an explicit panel height in inches; None retains automatic width fitting.
 
     Panel width is height / aspect. Requested height is an upper bound when
@@ -178,6 +178,7 @@ def layout_comparison(fig, axes_grid, mappable, *, settings, figure_width,
     row_colorbars optionally supplies (mappable, edges, label) for each row
     instead of a single colourbar spanning the grid. Set equal_scaling=False
     to fill the requested subplot aspect instead of preserving physical x/y scale.
+    colorbar_inset places a horizontal scale inside the first panel using axes fractions.
     """
     if not np.isfinite(subplot_aspect) or subplot_aspect <= 0:
         raise ValueError('subplot_aspect must be finite and positive')
@@ -190,6 +191,13 @@ def layout_comparison(fig, axes_grid, mappable, *, settings, figure_width,
         raise ValueError('colorbar_gap must be finite and nonnegative')
     if not np.isfinite(colorbar_width) or colorbar_width <= 0:
         raise ValueError('colorbar_width must be finite and positive')
+    if colorbar_inset is not None:
+        box = np.asarray(colorbar_inset, dtype=float)
+        if (box.shape != (4,) or not np.isfinite(box).all() or np.any(box[:2] < 0)
+                or np.any(box[2:] <= 0) or np.any(box[:2] + box[2:] > 1)):
+            raise ValueError('colorbar_inset must be a positive box inside the first panel')
+        if row_colorbars is not None:
+            raise ValueError('An inset colorbar requires one shared colour scale')
     rows, columns = axes_grid.shape
     aspects = np.full(rows, subplot_aspect) if row_aspects is None else np.asarray(row_aspects, dtype=float)
     if aspects.shape != (rows,) or not np.isfinite(aspects).all() or np.any(aspects <= 0):
@@ -204,11 +212,16 @@ def layout_comparison(fig, axes_grid, mappable, *, settings, figure_width,
         raise ValueError('row_colorbars must contain one scale per row')
     colorbars = []
     for row_mappable, row_edges, row_label in scales:
-        cax = fig.add_axes((0.8, 0.2, 0.03, 0.6))
+        cax = (fig.add_axes((0.8, 0.2, 0.03, 0.6)) if colorbar_inset is None
+               else axes_grid[0, 0].inset_axes(colorbar_inset))
         colorbar = fig.colorbar(row_mappable, cax=cax, boundaries=row_edges,
-                               ticks=row_edges[::2], orientation='vertical', drawedges=True,
+                               ticks=row_edges[::2],
+                               orientation='vertical' if colorbar_inset is None else 'horizontal', drawedges=True,
                                format=colorbar_format)
         colorbar.set_label(row_label, fontsize=settings.font_size)
+        if colorbar_inset is not None:
+            colorbar.ax.xaxis.set_label_position('top')
+            colorbar.ax.xaxis.labelpad = 2
         colorbars.append(colorbar)
     # Measure tick/quantity labels using the configured typography.
     fig.canvas.draw()
@@ -221,7 +234,7 @@ def layout_comparison(fig, axes_grid, mappable, *, settings, figure_width,
         margins['left'] = max(margins['left'], 0.65)
         margins['bottom'] = max(margins['bottom'], 0.45)
     margins['top'] = max(margins['top'], 0.10)  # colourbar endpoint label
-    reserve = bar_gap + bar_width + decoration + 0.04
+    reserve = bar_gap + bar_width + decoration + 0.04 if colorbar_inset is None else 0
     panel_width = (figure_width - margins['left'] - margins['right']
                    - reserve - settings.legend_gap - (columns - 1) * subplot_gap) / columns
     if panel_width <= 0:
@@ -257,6 +270,10 @@ def layout_comparison(fig, axes_grid, mappable, *, settings, figure_width,
         ax.set_ylim(ylim)
     fig.canvas.draw()
     for row, (colorbar, (_, bar_edges, _)) in enumerate(zip(colorbars, scales)):
+        if colorbar_inset is not None:
+            colorbar.set_ticks(np.asarray(bar_edges)[np.unique(
+                np.linspace(0, len(bar_edges) - 1, 3).round().astype(int))])
+            continue
         top = axes_grid[0 if row_colorbars is None else row, -1].get_position()
         bottom = axes_grid[-1 if row_colorbars is None else row, -1].get_position()
         bar_height = top.y1 - bottom.y0
