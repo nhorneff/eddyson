@@ -164,9 +164,15 @@ def load_coupled_hawc2_history(run_path, turbine_id=0):
         files = sorted(output_directory(run_path, 'hawc2').glob(f'*_wt{turbine_id}.sel'))
     if len(files) != 1:
         raise ValueError(f'Expected one HAWC2 time series for turbine {turbine_id}, found {files}')
-    if files[0].suffix == '.hdf5':
-        return gtsdf.load(str(files[0]))
-    reader = ReadHawc2(str(files[0]), ReadOnly=1)
+    return load_hawc2_history(files[0])
+
+
+def load_hawc2_history(result_path):
+    """Read an explicit native HDF5 or SEL result, preserving channel metadata."""
+    result_path = Path(result_path)
+    if result_path.suffix == '.hdf5':
+        return gtsdf.load(str(result_path))
+    reader = ReadHawc2(str(result_path), ReadOnly=1)
     data = reader.ReadAll()
     return data[:, 0], data[:, 1:], dict(attribute_names=reader.ChInfo[0][1:],
                                        attribute_units=reader.ChInfo[1][1:],
