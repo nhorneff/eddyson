@@ -1,19 +1,17 @@
-# Timing guidance for the MYSE four-turbine comparison. Seconds are physical time.
-# Copy these choices into inputs_myse.yaml; runners read that case file directly.
-# Discard 1800 s, then retain one hour: about three domain passages of spin-up
-# and six of recording. Korb's 2025 farm study averages one hour at 1 Hz.
-# Asmuth's 2023 industry case discards 2000 s and records 6000 s. These support
-# a starting budget but do not establish convergence for MYSE.
+# Sampling summary for the MYSE four-turbine comparison. Seconds are physical time.
+# Runners read inputs_myse.yaml directly; this file documents the sampling plan.
+# Discard 1300 s, then retain 200 s, ending at 1500 s.
 # Save HAWC2 loads at 50 Hz for power and rainflow fatigue. Save actuator/hub
-# velocities at 5 Hz and engineering hubs at 10 Hz. Use native planes at 1 Hz for
-# wake means, standard deviations and colormaps. A 300 s Welch segment gives
-# 0.00333 Hz spacing and 2.5 Hz Nyquist. Existing fine/coarse VF inlet spacings
+# velocities at 5 Hz and engineering hubs at 10 Hz. Save native planes every
+# 0.8 s for wake means, standard deviations and colormaps. Average every 1 s.
+# A 250-sample Welch segment at 5 Hz spans 50 s, with 50 percent overlap,
+# 0.02 Hz spacing and 2.5 Hz Nyquist. Existing fine/coarse VF inlet spacings
 # are 0.514/1.029 s, limiting inflow bandwidth despite faster successor output.
-# Compare six 600 s DEL blocks. Their spread describes temporal variability;
+# Use two 100 s DEL blocks to obtain a mean and sample standard deviation.
+# The fatigue choice here is guidance. Block spread describes temporal variability;
 # adjacent blocks are not independent realizations or confidence intervals.
-# Check drift across blocks before claiming converged means, variances or DELs.
-# The CSV records all 16 unique first-author works listed by the two Uppsala
-# staff catalogs, including three theses; one paper has two benchmark records.
+# This short recording does not establish convergence of means, variances or DELs.
+# The literature CSV includes 16 first-author works from the Uppsala staff catalogs.
 paths:
   case_inputs: inputs_myse.yaml
   precursor_inputs: inputs_inflow.yaml
@@ -23,19 +21,21 @@ paths:
   statistics_directory: data/post/myse/data
 run:
   successor_height_m: 520.0
-  end_s: 5400.0
-  recording_start_s: 1800.0
-  recording_duration_s: 3600.0
+  end_s: 1500.0
+  recording_start_s: 1300.0
+  recording_duration_s: 200.0
 recording:
   hawc2_interval_s: 0.02
   actuator_interval_s: 0.2
   engineering_hub_interval_s: 0.1
-  velocity_plane_interval_s: 1.0
+  velocity_plane_interval_s: 0.8
   plane_statistics: [Instantaneous, Means, Variances]
+  averaging_interval_s: 1.0
+  fields_enabled: false
 postprocessing:
-  fatigue_block_s: 600.0
+  fatigue_block_s: 100.0
   fatigue_equivalent_frequency_hz: 1.0
-  spectrum_segment_s: 300.0
+  spectrum_segment_s: 50.0
   spectrum_overlap_fraction: 0.5
   gif_duration_s: 100.0
   gif_speedup: 10.0
