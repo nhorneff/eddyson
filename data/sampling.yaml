@@ -5,10 +5,10 @@
 # Asmuth's 2023 industry case discards 2000 s and records 6000 s. These support
 # a starting budget but do not establish convergence for MYSE.
 # Save HAWC2 loads at 50 Hz for power and rainflow fatigue. Save actuator/hub
-# velocities at 10 Hz for spectra. Save native-resolution planes at 1 Hz for
+# velocities at 5 Hz and engineering hubs at 10 Hz. Use native planes at 1 Hz for
 # wake means, standard deviations and colormaps. A 300 s Welch segment gives
-# 0.00333 Hz spacing and 5 Hz Nyquist. The existing VF inlet spacing is about
-# 1.029 s, limiting inflow bandwidth despite faster successor output.
+# 0.00333 Hz spacing and 2.5 Hz Nyquist. Existing fine/coarse VF inlet spacings
+# are 0.514/1.029 s, limiting inflow bandwidth despite faster successor output.
 # Compare six 600 s DEL blocks. Their spread describes temporal variability;
 # adjacent blocks are not independent realizations or confidence intervals.
 # Check drift across blocks before claiming converged means, variances or DELs.
@@ -18,16 +18,18 @@ paths:
   case_inputs: inputs_myse.yaml
   precursor_inputs: inputs_inflow.yaml
   literature_table: data/sampling_literature.csv
-  raw_directory: data/raw/myse
+  raw_directory: data/raw/myse_5400s
   plot_directory: data/post/myse
   statistics_directory: data/post/myse/data
 run:
+  successor_height_m: 520.0
   end_s: 5400.0
   recording_start_s: 1800.0
   recording_duration_s: 3600.0
 recording:
   hawc2_interval_s: 0.02
-  actuator_and_hub_interval_s: 0.1
+  actuator_interval_s: 0.2
+  engineering_hub_interval_s: 0.1
   velocity_plane_interval_s: 1.0
   plane_statistics: [Instantaneous, Means, Variances]
 postprocessing:
@@ -35,11 +37,13 @@ postprocessing:
   fatigue_equivalent_frequency_hz: 1.0
   spectrum_segment_s: 300.0
   spectrum_overlap_fraction: 0.5
-  gif_duration_s: 20.0
+  gif_duration_s: 100.0
+  gif_speedup: 10.0
 precursor:
   end_s: 72000.0
   recording_start_s: 51295.978999504034
-  existing_inlet_interval_s: 1.028955
+  existing_fine_inlet_interval_s: 0.51447749
+  existing_coarse_inlet_interval_s: 1.028955
 literature:
   review_date: '2026-12-01'
   scope: First author Henry Korb or Henrik Asmuth in the union of their public Uppsala staff catalogs
