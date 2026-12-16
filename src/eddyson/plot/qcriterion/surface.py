@@ -5,9 +5,9 @@ import numpy as np
 import pyvista as pv
 from vtkmodules.vtkRenderingCore import vtkWindowToImageFilter
 from vtkmodules.util.numpy_support import vtk_to_numpy
-from eddyson.plot.qcriterion import volume as qcriterion
-from eddyson.io import virtualfluids as read
-from eddyson.io.virtualfluids import snapshot_files, snapshot_hub
+from reference_repos.eddyson.src.eddyson.plot.qcriterion import volume as qcriterion
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.io.virtualfluids import snapshot_files, snapshot_hub
 
 
 def load_qcriterion_surface(field_files, iso_value):
@@ -62,7 +62,7 @@ def plot_qcriterion_snapshot(field_files, output_file, *, hub, iso_value, rotor_
     import matplotlib.pyplot as plt
     from matplotlib.colors import BoundaryNorm
     from matplotlib.cm import ScalarMappable
-    from eddyson.plot.figures import velocity_colormap
+    from reference_repos.eddyson.src.eddyson.plot.figures import velocity_colormap
 
     surface = load_qcriterion_surface(field_files, iso_value).translate(-np.asarray(hub), inplace=False)
     xmin, xmax = np.asarray(xlim_d) * rotor_diameter

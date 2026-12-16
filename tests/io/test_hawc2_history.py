@@ -1,7 +1,7 @@
 """Explicit native HAWC2 history files retain their physical channel metadata."""
 import numpy as np
 from wetb.gtsdf import gtsdf
-from eddyson.io.hawc2 import load_hawc2_history
+from reference_repos.eddyson.src.eddyson.io.hawc2 import load_hawc2_history
 
 
 def test_explicit_hdf5_history(tmp_path):

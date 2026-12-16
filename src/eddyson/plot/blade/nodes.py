@@ -1,8 +1,8 @@
 """Render saved blade-node chains without smoothing or geometric reconstruction."""
 
-from eddyson.io.json import read_json
+from reference_repos.eddyson.src.eddyson.io.json import read_json
 from pathlib import Path
-from eddyson.io.paths import input_file
+from reference_repos.eddyson.src.eddyson.io.paths import input_file
 
 import numpy as np
 
@@ -58,8 +58,8 @@ def load_structural_node_history(run_path, turbine_id=0, *, include_moments=Fals
     """Read saved global position channels and translate them into VF coordinates."""
     import json
     import re
-    from eddyson.io.hawc2 import load_coupled_hawc2_history
-    from eddyson.config.yaml import read_yaml, find_value
+    from reference_repos.eddyson.src.eddyson.io.hawc2 import load_coupled_hawc2_history
+    from reference_repos.eddyson.src.eddyson.config.yaml import read_yaml, find_value
 
     run_path = Path(run_path)
     inputs = input_file(run_path, 'turbine_placement.json').parent

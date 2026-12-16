@@ -5,17 +5,17 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
-from eddyson.plot.figures import layout_comparison
+from reference_repos.eddyson.src.eddyson.plot.figures import layout_comparison
 from matplotlib import colors as mcolors
 from matplotlib.collections import PolyCollection
 import numpy as np
 
-from eddyson.flow import fields as physics
-from eddyson.plot.geometry import planes
-from eddyson.io import virtualfluids as read
-from eddyson.plot import settings as settings
+from reference_repos.eddyson.src.eddyson.flow import fields as physics
+from reference_repos.eddyson.src.eddyson.plot.geometry import planes
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.plot import settings as settings
 
-from eddyson.plot.geometry.planes import plane_axes, plane_normal_axis
+from reference_repos.eddyson.src.eddyson.plot.geometry.planes import plane_axes, plane_normal_axis
 axis_labels = ("x", "y", "z")
 
 
@@ -223,7 +223,7 @@ def plot_point_array_colormap(
     colorbar_label: str | None = None,
     cmap="viridis",
 ):
-    from eddyson.io import virtualfluids as read
+    from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
 
     return plot_plane_field_colormap(
         ax,

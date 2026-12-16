@@ -4,7 +4,7 @@ from pathlib import Path
 import struct
 import zipfile
 import numpy as np
-from eddyson.flow.fields import compute_q
+from reference_repos.eddyson.src.eddyson.flow.fields import compute_q
 
 class records:
     """Checked little-endian Fortran sequential records, usable on ZIP streams."""

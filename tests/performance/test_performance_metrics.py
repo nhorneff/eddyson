@@ -3,7 +3,7 @@ import contextlib
 import io
 import unittest
 
-from eddyson.performance.metrics import metrics_store, compute_metrics
+from reference_repos.eddyson.src.eddyson.performance.metrics import metrics_store, compute_metrics
 
 
 class PerformanceMetricsTests(unittest.TestCase):
@@ -52,7 +52,7 @@ class PerformanceMetricsTests(unittest.TestCase):
                         store.compute_all()
 
     def test_cpu_count_formats(self):
-        from eddyson.performance.metrics import cpu_core_count
+        from reference_repos.eddyson.src.eddyson.performance.metrics import cpu_core_count
         self.assertEqual(cpu_core_count({'n_cpu_cores': 360}), 360)
         self.assertEqual(cpu_core_count({'nnodes': 17, 'nprocs_per_node': 32}), 544)
         with self.assertRaises(ValueError):
@@ -63,7 +63,7 @@ class PerformanceMetricsTests(unittest.TestCase):
             cpu_core_count({'n_cpu_cores': 1.5})
 
     def test_scaling_preserves_rates_and_measurements(self):
-        from eddyson.performance.metrics import scale_to_simulation_time
+        from reference_repos.eddyson.src.eddyson.performance.metrics import scale_to_simulation_time
         dataset = {
             'performance': {'simulated_time_in_s': 310, 'tts_in_s': 2370, 'average_total_power_in_w': 100, 'number_of_iterations': 620},
             'domain': {'number_of_cells': 100, 'memory_usage_in_GB': 2},

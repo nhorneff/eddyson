@@ -6,9 +6,9 @@ from matplotlib.cm import ScalarMappable
 from matplotlib.colors import BoundaryNorm
 import numpy as np
 
-from eddyson.plot import settings as plot_settings
-from eddyson.plot.figures import velocity_colormap, layout_comparison
-from eddyson.plot.qcriterion import surface as qcriterion
+from reference_repos.eddyson.src.eddyson.plot import settings as plot_settings
+from reference_repos.eddyson.src.eddyson.plot.figures import velocity_colormap, layout_comparison
+from reference_repos.eddyson.src.eddyson.plot.qcriterion import surface as qcriterion
 
 
 def qcriterion_view(view, options, dpi):

@@ -1,7 +1,7 @@
 import numpy as np
 import pyvista as pv
 import pytest
-from eddyson.io import virtualfluids as vf
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as vf
 
 def test_vf_discovery_sorts_timesteps_and_filters_pieces(tmp_path):
     for level, process, part, timestep in [(0, 0, 0, 100), (1, 0, 0, 10),

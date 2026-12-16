@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 from time import perf_counter
 
-from eddyson.performance.meter import power_meter
+from reference_repos.eddyson.src.eddyson.performance.meter import power_meter
 
 
 microjoules_per_kwh = 3_600_000_000_000

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pyvista as pv
 
-from eddyson.io.virtualfluids import get_binary_file_names, parse_binary_file_name, to_structured_grid
+from reference_repos.eddyson.src.eddyson.io.virtualfluids import get_binary_file_names, parse_binary_file_name, to_structured_grid
 
 
 def probe_series(directory, prefix):

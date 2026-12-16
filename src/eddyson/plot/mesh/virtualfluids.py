@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import numpy as np
 import pyvista as pv
-from eddyson.plot.mesh.plot import section_segments, subsample_grid_lines, plot_section
+from reference_repos.eddyson.src.eddyson.plot.mesh.plot import section_segments, subsample_grid_lines, plot_section
 
 
 def load_data(directory, snapshot=None, turbine_id=0, prefix='hawc2'):

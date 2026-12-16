@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from eddyson.plot.qcriterion.blade import combined_view_camera
+from reference_repos.eddyson.src.eddyson.plot.qcriterion.blade import combined_view_camera
 
 
 def actuator_nodes_in_blade_frame(alm_file, global_nodes, body_nodes, blade_count):
@@ -58,7 +58,7 @@ def blade_reference_geometry(source_file, geometry, options):
         raise ValueError('Archived blade1 c2_def must have increasing root-to-tip z coordinates')
     windio = None
     if Path(source_file).suffix in ('.yaml', '.yml'):
-        from eddyson.plot.geometry.windio import blade_geometry
+        from reference_repos.eddyson.src.eddyson.plot.geometry.windio import blade_geometry
         windio = blade_geometry(source_file, centers[:, 2], options.section_fractions)
         mesh, centers = windio['mesh'], windio['centers']
     else:
@@ -175,9 +175,9 @@ def plot_aeroelastic_snapshot(field_files, actuator_nodes, structural_nodes, out
     import matplotlib.pyplot as plt
     from matplotlib.collections import LineCollection
     from matplotlib.lines import Line2D
-    from eddyson.plot import settings as plot_settings
-    from eddyson.plot.qcriterion.surface import load_qcriterion_surface
-    from eddyson.plot.qcriterion.views import render_qcriterion_views, create_qcriterion_figure
+    from reference_repos.eddyson.src.eddyson.plot import settings as plot_settings
+    from reference_repos.eddyson.src.eddyson.plot.qcriterion.surface import load_qcriterion_surface
+    from reference_repos.eddyson.src.eddyson.plot.qcriterion.views import render_qcriterion_views, create_qcriterion_figure
 
     surface = load_qcriterion_surface(field_files, options.iso_value).translate(-np.asarray(hub), inplace=False)
     frames = render_qcriterion_views([surface, None, None], ('isometric',), options.qcriterion,

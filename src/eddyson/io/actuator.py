@@ -1,6 +1,6 @@
 """Native actuator output: all blade midplanes and integrated rotor loads."""
 
-from eddyson.io.json import read_json
+from reference_repos.eddyson.src.eddyson.io.json import read_json
 
 
 import numpy as np

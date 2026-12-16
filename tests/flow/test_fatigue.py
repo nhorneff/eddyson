@@ -1,7 +1,7 @@
 """Known-cycle fatigue ranges, normalization, and invalid input handling."""
 import numpy as np
 import pytest
-from eddyson.flow.fatigue import damage_equivalent_load
+from reference_repos.eddyson.src.eddyson.flow.fatigue import damage_equivalent_load
 
 
 def test_known_closed_cycles_and_scaling():

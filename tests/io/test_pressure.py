@@ -2,7 +2,7 @@ import numpy as np
 import pyvista as pv
 import pytest
 
-from eddyson.io.virtualfluids import pressure, snapshot_files
+from reference_repos.eddyson.src.eddyson.io.virtualfluids import pressure, snapshot_files
 
 
 def test_pressure_requires_an_explicit_density_convention():

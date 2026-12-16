@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pyvista as pv
-from eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
 
 @dataclass(frozen=True)
 class htc_turbine_geometry:

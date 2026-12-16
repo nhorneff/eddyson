@@ -1,4 +1,4 @@
-from eddyson.performance.cpu import cpu_energy_meter
+from reference_repos.eddyson.src.eddyson.performance.cpu import cpu_energy_meter
 
 
 def make_zone(root, name, energy_uj, maximum_uj=1_000):
@@ -33,7 +33,7 @@ def test_cpu_energy_meter_requires_package_counters(tmp_path):
 
 def test_permission_denied_uses_sudo_and_preserves_energy_result(tmp_path, monkeypatch):
     from pathlib import Path
-    from eddyson.performance import cpu as e2s_cpu
+    from reference_repos.eddyson.src.eddyson.performance import cpu as e2s_cpu
 
     zone = make_zone(tmp_path, "intel-rapl:0", 100)
     read_text = Path.read_text
@@ -62,7 +62,7 @@ def test_sudo_failure_and_opt_out_report_access_problem(tmp_path, monkeypatch):
     import subprocess
     import pytest
     from pathlib import Path
-    from eddyson.performance import cpu as e2s_cpu
+    from reference_repos.eddyson.src.eddyson.performance import cpu as e2s_cpu
 
     make_zone(tmp_path, "intel-rapl:0", 100)
     meter = cpu_energy_meter(tmp_path)

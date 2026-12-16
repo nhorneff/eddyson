@@ -6,10 +6,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
-from eddyson.plot.colors import colormap
-from eddyson.plot.figures import layout_paper_figure
-from eddyson.plot.journals import journal
-from eddyson.plot.style import style
+from reference_repos.eddyson.src.eddyson.plot.colors import colormap
+from reference_repos.eddyson.src.eddyson.plot.figures import layout_paper_figure
+from reference_repos.eddyson.src.eddyson.plot.journals import journal
+from reference_repos.eddyson.src.eddyson.plot.style import style
 
 
 def test_wes_dimensions_and_style_are_explicit_and_local():
@@ -26,7 +26,7 @@ def test_wes_dimensions_and_style_are_explicit_and_local():
 
 
 def test_another_journal_can_be_added_as_a_separate_file(tmp_path, monkeypatch):
-    from eddyson.plot import journals
+    from reference_repos.eddyson.src.eddyson.plot import journals
 
     (tmp_path / "example.yaml").write_text("dimensions: {text_width_pt: 500, column_width_pt: 230}\nfont_size: 9\n")
     monkeypatch.setattr(journals, "files", lambda package: tmp_path)

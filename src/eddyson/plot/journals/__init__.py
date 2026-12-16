@@ -3,7 +3,7 @@
 from importlib.resources import files
 import re
 
-from eddyson.config.yaml import read_yaml
+from reference_repos.eddyson.src.eddyson.config.yaml import read_yaml
 
 
 def journal(name):

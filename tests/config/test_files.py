@@ -3,13 +3,15 @@ import json
 import numpy as np
 import pytest
 
-from eddyson.config.yaml import dump_yaml, find_value, flatten, read_yaml, template
-from eddyson.config.yaml import validate
-from eddyson.config.schema import schema
-from eddyson.io.files import remove_directory, remove_directory_contents
-from eddyson.io.json import read_json, write_json
-from eddyson.io.metadata import read_run_metadata, run_metadata
-from eddyson.io.results import read_results, write_results
+from reference_repos.eddyson.src.eddyson.config.yaml import dump_yaml, find_value, flatten, read_yaml, template
+from reference_repos.eddyson.src.eddyson.config.yaml import validate
+from reference_repos.eddyson.src.eddyson.config.schema import schema
+from reference_repos.eddyson.src.eddyson.io.files import (
+    check_directory_size, directory_size_bytes, remove_directory, remove_directory_contents,
+)
+from reference_repos.eddyson.src.eddyson.io.json import read_json, write_json
+from reference_repos.eddyson.src.eddyson.io.metadata import read_run_metadata, run_metadata
+from reference_repos.eddyson.src.eddyson.io.results import read_results, write_results
 
 
 def test_yaml_preserves_groups_and_rejects_duplicate_or_unsafe_keys():
@@ -67,12 +69,56 @@ def test_cleanup_stays_inside_selected_run_and_retains_requested_files(tmp_path)
     run.mkdir()
     (run / "keep.json").write_text("{}")
     (run / "old.vtu").touch()
+    marker = run / ".solver-raw.json"
+    marker.write_text(json.dumps({"kind": "solver_raw", "solver": "virtualfluids"}))
     sibling = tmp_path / "sibling"
     sibling.mkdir()
     (run / "link").symlink_to(sibling, target_is_directory=True)
-    remove_directory_contents(run, tmp_path, keep=["keep.json"])
-    assert list(run.iterdir()) == [run / "keep.json"]
+    remove_directory_contents(run, tmp_path, keep=["keep.json"], solver="virtualfluids")
+    assert set(run.iterdir()) == {run / "keep.json", marker}
     assert sibling.is_dir()
     for target in (tmp_path, tmp_path.parent, run / ".." / "sibling"):
         with pytest.raises(ValueError):
-            remove_directory(target, tmp_path)
+            remove_directory(target, tmp_path, solver="virtualfluids")
+
+
+def test_directory_size_counts_nested_files_without_following_symlinks(tmp_path):
+    run = tmp_path / "run"
+    (run / "nested").mkdir(parents=True)
+    (run / "one.bin").write_bytes(b"123")
+    (run / "nested" / "two.bin").write_bytes(b"4567")
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "large.bin").write_bytes(b"x" * 100)
+    (run / "link").symlink_to(outside, target_is_directory=True)
+    (run / "file_link").symlink_to(outside / "large.bin")
+    (run / "broken").symlink_to(tmp_path / "missing")
+    assert directory_size_bytes(run) == 7
+    assert check_directory_size(run, max_bytes=7) == 7
+
+
+def test_directory_size_limit_detects_growth(tmp_path):
+    assert check_directory_size(tmp_path, max_bytes=4) == 0
+    (tmp_path / "frame.bin").write_bytes(b"12345")
+    with pytest.raises(RuntimeError, match="5 bytes.*4 bytes"):
+        check_directory_size(tmp_path, max_bytes=4)
+    assert (tmp_path / "frame.bin").read_bytes() == b"12345"
+
+
+@pytest.mark.parametrize("limit", [0, -1, 1.5, float("inf"), float("nan"), True])
+def test_directory_size_rejects_invalid_limits(tmp_path, limit):
+    with pytest.raises(ValueError, match="positive integer"):
+        check_directory_size(tmp_path, max_bytes=limit)
+
+
+def test_directory_size_requires_an_existing_directory(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        directory_size_bytes(tmp_path / "missing")
+    file = tmp_path / "file.bin"
+    file.touch()
+    with pytest.raises(NotADirectoryError):
+        directory_size_bytes(file)
+    link = tmp_path / "link"
+    link.symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(ValueError, match="symlink"):
+        directory_size_bytes(link)

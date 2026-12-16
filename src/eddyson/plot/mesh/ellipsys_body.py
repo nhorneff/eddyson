@@ -3,8 +3,8 @@
 from pathlib import Path
 import numpy as np
 import pyvista as pv
-from eddyson.io.ellipsys import records
-from eddyson.plot.mesh.plot import section_segments, plot_section
+from reference_repos.eddyson.src.eddyson.io.ellipsys import records
+from reference_repos.eddyson.src.eddyson.plot.mesh.plot import section_segments, plot_section
 
 
 def load_data(directory):

@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from eddyson.performance.power import energy_kwh, read_power_trace
-from eddyson.performance.timings import read_timings
+from reference_repos.eddyson.src.eddyson.performance.power import energy_kwh, read_power_trace
+from reference_repos.eddyson.src.eddyson.performance.timings import read_timings
 
 
 def test_measured_energy_uses_irregular_physical_sample_times(tmp_path):

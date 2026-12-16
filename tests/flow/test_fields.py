@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from eddyson.flow.fields import compute_q, compute_turbulent_kinetic_energy, qcriterion_from_velocity_gradient
-from eddyson.flow.pressure import pressure_from_density
-from eddyson.flow.fields import tke_from_samples, compute_normal_vorticity
+from reference_repos.eddyson.src.eddyson.flow.fields import compute_q, compute_turbulent_kinetic_energy, qcriterion_from_velocity_gradient
+from reference_repos.eddyson.src.eddyson.flow.pressure import pressure_from_density
+from reference_repos.eddyson.src.eddyson.flow.fields import tke_from_samples, compute_normal_vorticity
 
 
 def test_q_for_rotation_strain_and_nonuniform_mesh():

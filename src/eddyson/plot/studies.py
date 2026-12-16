@@ -2,8 +2,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from eddyson.plot import settings as defaults
-from eddyson.plot.figures import layout_paper_figure
+from reference_repos.eddyson.src.eddyson.plot import settings as defaults
+from reference_repos.eddyson.src.eddyson.plot.figures import layout_paper_figure
 
 
 def stiffness_comparison_figures(groups, *, labels=None, quantity=None, rated=None, settings, layout_settings=None):

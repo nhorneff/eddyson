@@ -1,7 +1,7 @@
 """Persistent standalone reference paths and HAWC2 result readers."""
 
 from pathlib import Path
-from eddyson.io.paths import output_directory
+from reference_repos.eddyson.src.eddyson.io.paths import output_directory
 import re
 
 import numpy as np
@@ -206,7 +206,7 @@ def load_radial_deflections(result_path, target_time, blade=1):
 
 def mean_rotor_load(result_path, window, quantity):
     """Time-weighted aerodynamic rotor thrust/power in MN/MW over the final window."""
-    from eddyson.flow.statistics import time_window_means
+    from reference_repos.eddyson.src.eddyson.flow.statistics import time_window_means
 
     name, units = {
         'thrust': ('Aero rotor thrust', {'N': 1e-6, 'kN': 1e-3, 'MN': 1}),

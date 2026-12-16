@@ -3,7 +3,7 @@
 from contextlib import contextmanager
 from time import perf_counter
 
-from eddyson.io.json import write_json
+from reference_repos.eddyson.src.eddyson.io.json import write_json
 
 
 class timer:

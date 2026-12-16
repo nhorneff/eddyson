@@ -39,6 +39,8 @@ rc_params = {
     "axes.labelpad": 4,
     "axes.titlepad": 6,
     "grid.linewidth": 0.8,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
     "xtick.major.width": 0.8,
     "ytick.major.width": 0.8,
     "xtick.minor.width": 0.6,

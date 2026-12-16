@@ -4,18 +4,18 @@ Geometry and rendering options are supplied by the caller. Native actuator
 and simulation.json keys retain their file-format spelling.
 """
 
-from eddyson.io.json import read_json, write_json
+from reference_repos.eddyson.src.eddyson.io.json import read_json, write_json
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing
 from pathlib import Path
 import numpy as np
 import pyvista as pv
-from eddyson.performance.workers import available_cpu_workers
-from eddyson.io.virtualfluids import read_snapshot as load_velocity_field
-from eddyson.flow.fields import compute_qcriterion_field
-from eddyson.plot.animation.layout import image_gif_figure, plane_gif_figure, save_gif_frame
-from eddyson.plot.colors import fixed_velocity_range, velocity_colormap
-from eddyson.plot import settings as plot_settings
+from reference_repos.eddyson.src.eddyson.performance.workers import available_cpu_workers
+from reference_repos.eddyson.src.eddyson.io.virtualfluids import read_snapshot as load_velocity_field
+from reference_repos.eddyson.src.eddyson.flow.fields import compute_qcriterion_field
+from reference_repos.eddyson.src.eddyson.plot.animation.layout import image_gif_figure, plane_gif_figure, save_gif_frame
+from reference_repos.eddyson.src.eddyson.plot.colors import fixed_velocity_range, velocity_colormap
+from reference_repos.eddyson.src.eddyson.plot import settings as plot_settings
 
 def synchronized_snapshots(runs, stride=1):
     """Align final windows in physical seconds before each simulation ends.
@@ -310,7 +310,7 @@ def _initialize_snapshot_worker(style=None, rc_params=None):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from vtkmodules.vtkCommonCore import vtkSMPTools, vtkMultiThreader
-    from eddyson.plot import settings as plot_settings
+    from reference_repos.eddyson.src.eddyson.plot import settings as plot_settings
     vtkSMPTools.Initialize(1)
     vtkMultiThreader.SetGlobalMaximumNumberOfThreads(1)
     plt.style.use(plot_settings.style if style is None else style)

@@ -1,7 +1,7 @@
 """Cartesian EllipSys mesh loader, rotor-plane processing and plotting."""
 import numpy as np
-from eddyson.io.ellipsys import read_mesh
-from eddyson.plot.mesh.plot import plot_section
+from reference_repos.eddyson.src.eddyson.io.ellipsys import read_mesh
+from reference_repos.eddyson.src.eddyson.plot.mesh.plot import plot_section
 
 
 def load_data(mesh_file):

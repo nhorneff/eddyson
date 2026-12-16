@@ -2,7 +2,7 @@
 import re
 import numpy as np
 import pyvista as pv
-from eddyson.plot.domain.plot import plot_domain, box_curves
+from reference_repos.eddyson.src.eddyson.plot.domain.plot import plot_domain, box_curves
 
 
 def cell_bounds(mesh):

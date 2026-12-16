@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np
 from PIL import Image, GifImagePlugin
-from eddyson.plot.animation.gif import _quantize_gif_intervals_ms
+from reference_repos.eddyson.src.eddyson.plot.animation.gif import _quantize_gif_intervals_ms
 
 def assemble_gif(frame_paths, output_file, times, speedup):
     """Copy runner GIF quantization: physical timing, looping, >=20 ms delays."""

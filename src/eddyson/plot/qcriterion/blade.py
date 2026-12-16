@@ -66,10 +66,10 @@ def plot_blade_qcriterion_snapshot(field_files, blades, output_file, *, hub, tim
     import matplotlib.pyplot as plt
     from matplotlib.cm import ScalarMappable
     from matplotlib.colors import BoundaryNorm
-    from eddyson.plot.blade.nodes import draw_blade_nodes
-    from eddyson.plot.qcriterion.surface import load_qcriterion_surface, render_surface
-    from eddyson.plot.figures import velocity_colormap
-    from eddyson.plot.figures import layout_comparison
+    from reference_repos.eddyson.src.eddyson.plot.blade.nodes import draw_blade_nodes
+    from reference_repos.eddyson.src.eddyson.plot.qcriterion.surface import load_qcriterion_surface, render_surface
+    from reference_repos.eddyson.src.eddyson.plot.figures import velocity_colormap
+    from reference_repos.eddyson.src.eddyson.plot.figures import layout_comparison
 
     diameter = settings.qcriterion_gif_diameter
     view = settings.blade_qcriterion_view if view is None else view
