@@ -1,18 +1,18 @@
 """Load and sample native BR, AL and VF velocity fields for one case directory."""
 from collections import defaultdict
 from pathlib import Path
-from eddyson.io.paths import vf_path as run_vf_path
-from eddyson.io.paths import input_file
+from reference_repos.eddyson.src.eddyson.io.paths import vf_path as run_vf_path
+from reference_repos.eddyson.src.eddyson.io.paths import input_file
 
 import numpy as np
 import pyvista as pv
-from eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
 
 
 def sample_case_velocity(raw_path, relative_points, *, br_hub, ellipsys_hub, vf_timestep):
     """Sample BR/AL/VF snapshots at hub-relative points in metres; never extrapolate."""
     from scipy.interpolate import RegularGridInterpolator
-    from eddyson.io.ellipsys import load_velocity, sample_plot3d_velocity
+    from reference_repos.eddyson.src.eddyson.io.ellipsys import load_velocity, sample_plot3d_velocity
 
     raw_path = Path(raw_path)
     vf_path = run_vf_path(raw_path / 'coupling')

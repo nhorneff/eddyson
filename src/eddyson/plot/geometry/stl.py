@@ -2,8 +2,8 @@
 from pathlib import Path
 import numpy as np
 import pyvista as pv
-from eddyson.plot.geometry import turbine as geometry_utils
-from eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.plot.geometry import turbine as geometry_utils
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
 
 def rotated_blade_directions(n_blades: int, azimuth_deg: float) -> list[np.ndarray]:
     """Return qcriterion's fallback blade directions rotated around the rotor axis."""

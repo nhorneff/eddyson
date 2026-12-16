@@ -1,7 +1,7 @@
 """Actual blade-resolved far-field boundary patches; no inferred refinement box."""
 import numpy as np
-from eddyson.plot.mesh.ellipsys_body import load_data, boundary_curves
-from eddyson.plot.domain.plot import plot_domain
+from reference_repos.eddyson.src.eddyson.plot.mesh.ellipsys_body import load_data, boundary_curves
+from reference_repos.eddyson.src.eddyson.plot.domain.plot import plot_domain
 
 
 def postprocess_data(data, settings):

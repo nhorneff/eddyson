@@ -44,7 +44,7 @@ def load_yaml(path):
 
 
 def write_yaml(path, document):
-    from eddyson.io.files import write_text
+    from reference_repos.eddyson.src.eddyson.io.files import write_text
 
     return write_text(path, dump_yaml(document))
 

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 from wetb.gtsdf import gtsdf
-from eddyson.io.hawc2 import load_radial_moment_snapshot
+from reference_repos.eddyson.src.eddyson.io.hawc2 import load_radial_moment_snapshot
 
 
 @pytest.mark.parametrize('extension', ['.hdf5', '.sel'])

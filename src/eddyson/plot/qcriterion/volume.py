@@ -12,16 +12,16 @@ import numpy as np
 import pyvista as pv
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-from eddyson.plot import settings as settings
-from eddyson.io import virtualfluids as read
-from eddyson.io.virtualfluids import (
+from reference_repos.eddyson.src.eddyson.plot import settings as settings
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.io.virtualfluids import (
     default_field_pattern,
     default_alm_pattern,
     default_velocity_components,
     parse_timestep,
 )
-from eddyson.flow.fields import compute_qcriterion_field
-from eddyson.plot.geometry.turbine import htc_turbine_geometry, load_htc_turbine_geometry, htc_turbine_meshes
+from reference_repos.eddyson.src.eddyson.flow.fields import compute_qcriterion_field
+from reference_repos.eddyson.src.eddyson.plot.geometry.turbine import htc_turbine_geometry, load_htc_turbine_geometry, htc_turbine_meshes
 
 
 try:

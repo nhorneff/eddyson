@@ -6,6 +6,8 @@ axes.labelsize:     medium  # font size of the x and y labels
 axes.prop_cycle: cycler('color', ['tab:red','tab:blue','tab:green','tab:orange','tab:purple',])
 xtick.labelsize:     small  # font size of the tick labels
 ytick.labelsize:     small  # font size of the tick labels
+xtick.direction:     in
+ytick.direction:     in
 legend.fontsize:      medium
 figure.figsize:     5.6, 1.68   # figure size in inches
 figure.dpi:         300       # figure dots per inch

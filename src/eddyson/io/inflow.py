@@ -1,11 +1,11 @@
 """Sample saved upstream planes and read turbine operating histories."""
 
-from eddyson.io.json import read_json
+from reference_repos.eddyson.src.eddyson.io.json import read_json
 from pathlib import Path
 from wetb.hawc2.htc_file import HTCFile
 from wetb.hawc2.shear_file import ShearFile
-from eddyson.io.paths import input_file, standalone_input
-from eddyson.flow.inflow import inlet_schedule
+from reference_repos.eddyson.src.eddyson.io.paths import input_file, standalone_input
+from reference_repos.eddyson.src.eddyson.flow.inflow import inlet_schedule
 import numpy as np
 import pyvista as pv
 from scipy.interpolate import RegularGridInterpolator
@@ -67,7 +67,7 @@ def upstream_probe_profiles(directory, hub, diameter, distances, heights, timest
     time = np.array([step * timestep for step, paths in selected])
     samples = np.asarray(samples)
     # Trapezoidal time weights accommodate irregular output times without bias.
-    from eddyson.flow.statistics import time_weights
+    from reference_repos.eddyson.src.eddyson.flow.statistics import time_weights
     weights = time_weights(time)
     mean = np.einsum('t,tdz->dz', weights, samples)
     std = np.sqrt(np.einsum('t,tdz->dz', weights, (samples - mean)**2))
@@ -102,7 +102,7 @@ def recorded_wind_profiles(run_path, standalone, heights, times, model_path):
     HAWC2 is a prescribed free-wind profile, not its induced rotor velocity.
     VF here is its prescribed inlet; local CFD velocities are sampled separately.
     """
-    from eddyson.config.yaml import read_yaml, find_value
+    from reference_repos.eddyson.src.eddyson.config.yaml import read_yaml, find_value
     run_path, standalone = Path(run_path), Path(standalone)
     config = read_yaml(input_file(run_path, 'input.yaml').read_text())
     placement = read_json(input_file(run_path, 'turbine_placement.json'))

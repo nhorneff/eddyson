@@ -2,9 +2,9 @@
 # Read a native VF snapshot selected by the caller
 from pathlib import Path
 
-from eddyson.io.virtualfluids import snapshot_files, read_snapshot, pressure
-from eddyson.flow.fields import compute_qcriterion_field, compute_turbulent_kinetic_energy
-from eddyson.io.results import write_results
+from reference_repos.eddyson.src.eddyson.io.virtualfluids import snapshot_files, read_snapshot, pressure
+from reference_repos.eddyson.src.eddyson.flow.fields import compute_qcriterion_field, compute_turbulent_kinetic_energy
+from reference_repos.eddyson.src.eddyson.io.results import write_results
 
 directory = Path("data/raw/example")
 level, snapshots = snapshot_files(directory)

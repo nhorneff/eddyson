@@ -1,7 +1,7 @@
 """Reusable figure layout and shared colour-map loading."""
 import numpy as np
-from eddyson.plot import settings as defaults
-from eddyson.plot.colors import velocity_colormap
+from reference_repos.eddyson.src.eddyson.plot import settings as defaults
+from reference_repos.eddyson.src.eddyson.plot.colors import velocity_colormap
 
 velocity_colormap = velocity_colormap
 

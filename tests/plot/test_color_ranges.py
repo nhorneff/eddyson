@@ -5,9 +5,9 @@ import numpy as np
 import pyvista as pv
 import pytest
 
-from eddyson.plot.colors import fixed_velocity_range
-from eddyson.plot.rotor import gif_velocity_range
-from eddyson.plot.animation import planes
+from reference_repos.eddyson.src.eddyson.plot.colors import fixed_velocity_range
+from reference_repos.eddyson.src.eddyson.plot.rotor import gif_velocity_range
+from reference_repos.eddyson.src.eddyson.plot.animation import planes
 
 
 def test_velocity_range_covers_each_series_without_being_set_by_isolated_spikes():
@@ -34,7 +34,7 @@ def test_invalid_or_unavailable_velocity_scales_are_rejected(samples, reference)
 
 @pytest.mark.parametrize("quantity,expected", [("qcriterion", (0., 15.)), ("velocity", (0., 6.))])
 def test_gif_range_samples_every_tsr_and_uses_the_displayed_quantity(tmp_path, monkeypatch, quantity, expected):
-    from eddyson.plot import rotor
+    from reference_repos.eddyson.src.eddyson.plot import rotor
 
     runs = []
     for series, q_speed in enumerate((2., 12.)):

@@ -1,10 +1,10 @@
 import numpy as np
 import pyvista as pv
 import pytest
-from eddyson.io import virtualfluids as vf
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as vf
 
-from eddyson.plot.animation.planes import animation_pipeline
-from eddyson.plot.animation.gif import _build_gif_durations_ms
+from reference_repos.eddyson.src.eddyson.plot.animation.planes import animation_pipeline
+from reference_repos.eddyson.src.eddyson.plot.animation.gif import _build_gif_durations_ms
 
 def test_plane_piece_loading_and_quantities(tmp_path):
     from PIL import Image

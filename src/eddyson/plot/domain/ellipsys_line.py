@@ -1,7 +1,7 @@
 """EllipSys Cartesian domain and contiguous finest-spacing region."""
 import numpy as np
-from eddyson.plot.mesh.ellipsys_line import load_data
-from eddyson.plot.domain.plot import plot_domain, box_curves
+from reference_repos.eddyson.src.eddyson.plot.mesh.ellipsys_line import load_data
+from reference_repos.eddyson.src.eddyson.plot.domain.plot import plot_domain, box_curves
 
 
 def finest_bounds(coordinates):

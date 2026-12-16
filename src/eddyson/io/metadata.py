@@ -6,7 +6,7 @@ from pathlib import Path
 import platform
 from time import perf_counter
 
-from eddyson.config.yaml import digest, read_yaml
+from reference_repos.eddyson.src.eddyson.config.yaml import digest, read_yaml
 from .json import read_json, write_json
 
 

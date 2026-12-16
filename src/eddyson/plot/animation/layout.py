@@ -1,7 +1,7 @@
 """Reusable image grids and physical-plane animation canvases."""
 import matplotlib.pyplot as plt
 import numpy as np
-from eddyson.plot import settings as defaults
+from reference_repos.eddyson.src.eddyson.plot import settings as defaults
 
 def gif_frame_dpi(options):
     dpi = float(options.get("dpi", defaults.gif_dpi))

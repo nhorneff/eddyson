@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pyvista as pv
 
-from eddyson.plot.animation.layout import image_gif_figure, save_gif_frame
+from reference_repos.eddyson.src.eddyson.plot.animation.layout import image_gif_figure, save_gif_frame
 
 
 def extruded_airfoil(chord, height, thickness=0.18, mounting_fraction=0.25, points=81):

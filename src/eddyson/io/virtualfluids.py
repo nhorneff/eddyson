@@ -1,14 +1,14 @@
 """VirtualFluids VTK file discovery, loading and array extraction."""
 
-from eddyson.io.json import read_json
+from reference_repos.eddyson.src.eddyson.io.json import read_json
 from pathlib import Path
-from eddyson.io.paths import output_directory
+from reference_repos.eddyson.src.eddyson.io.paths import output_directory
 from collections import defaultdict
 import re
 
 import numpy as np
 import pyvista as pv
-from eddyson.flow import fields as physics
+from reference_repos.eddyson.src.eddyson.flow import fields as physics
 
 
 def make_name_partial(prefix: str, process_id: int, t: int):
@@ -321,7 +321,7 @@ def pressure(field, *, source='pressure', velocity_ratio=None, density_ratio=1.0
     source='probe_density' reads rho scaled only by VF's density ratio.
     source='lattice_density' needs both physical unit ratios from the run.
     """
-    from eddyson.flow.pressure import pressure_from_density
+    from reference_repos.eddyson.src.eddyson.flow.pressure import pressure_from_density
 
     if source == 'pressure':
         values, kind = get_pressure_array_from_probe(field)
@@ -357,7 +357,7 @@ def snapshot_hub(directory, timestep, *, placement_file=None):
 
 
 def _load_plane_group(task):
-    from eddyson.plot.geometry import planes
+    from reference_repos.eddyson.src.eddyson.plot.geometry import planes
     plane_kind, prefix, timestep, piece_files, need_velocity, need_pressure, need_tke = task
     axis_a, axis_b = planes.plane_axes[plane_kind]
     normal_axis = planes.plane_normal_axis[plane_kind]

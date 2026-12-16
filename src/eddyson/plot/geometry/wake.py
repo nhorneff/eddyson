@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
 
 
 def get_center_planes(field, turbine_position):

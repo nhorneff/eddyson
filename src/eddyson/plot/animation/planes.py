@@ -16,13 +16,13 @@ try:
 except ImportError:
     tol_colors = None
 
-from eddyson.plot import settings as settings
-from eddyson.plot.colors import fixed_velocity_range
-from eddyson.flow import fields as physics
-from eddyson.io import virtualfluids as read
-from eddyson.io.virtualfluids import _load_plane_group
-from eddyson.plot import fields as plotting
-from eddyson.plot.animation.gif import _build_gif_durations_ms, _create_gif_worker
+from reference_repos.eddyson.src.eddyson.plot import settings as settings
+from reference_repos.eddyson.src.eddyson.plot.colors import fixed_velocity_range
+from reference_repos.eddyson.src.eddyson.flow import fields as physics
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.io.virtualfluids import _load_plane_group
+from reference_repos.eddyson.src.eddyson.plot import fields as plotting
+from reference_repos.eddyson.src.eddyson.plot.animation.gif import _build_gif_durations_ms, _create_gif_worker
 
 _snapshot_pattern = re.compile(r"^(?P<plane_kind>.+)_t(?P<timestep>\d+)_(?P<file_tag>.+)\.png$")
 

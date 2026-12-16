@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from eddyson.flow import fields as physics
-from eddyson.io import virtualfluids as read
+from reference_repos.eddyson.src.eddyson.flow import fields as physics
+from reference_repos.eddyson.src.eddyson.io import virtualfluids as read
 
 
 named_plane_axes = {

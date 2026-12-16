@@ -2,10 +2,10 @@
 # Imports and a caller-owned output directory
 from pathlib import Path
 
-from eddyson.config.yaml import read_yaml, template, write_yaml
-from eddyson.io.metadata import run_metadata
-from eddyson.io.results import write_results
-from eddyson.performance.timer import timer
+from reference_repos.eddyson.src.eddyson.config.yaml import read_yaml, template, write_yaml
+from reference_repos.eddyson.src.eddyson.io.metadata import run_metadata
+from reference_repos.eddyson.src.eddyson.io.results import write_results
+from reference_repos.eddyson.src.eddyson.performance.timer import timer
 
 directory = Path("data/post/example")
 config = read_yaml(template())

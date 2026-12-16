@@ -6,13 +6,13 @@ FEM section x/y axes. No rotor-angle estimate, tangent fit or Euler reconstructi
 is used. See HAWC2 manual, Output: mbdy state and state_at.
 """
 
-from eddyson.io.json import read_json
+from reference_repos.eddyson.src.eddyson.io.json import read_json
 from pathlib import Path
-from eddyson.io.paths import input_file
+from reference_repos.eddyson.src.eddyson.io.paths import input_file
 
 import numpy as np
 
-from eddyson.io.hawc2 import load_coupled_hawc2_history
+from reference_repos.eddyson.src.eddyson.io.hawc2 import load_coupled_hawc2_history
 
 
 def load_blade_section_history(run_path, turbine_id=0, *, include_azimuth=False):
@@ -86,7 +86,7 @@ def draw_blade_section_panel(ax, nodes, axes, *, time, bounds, options,
                              triad_origin=(.12, .09)):
     """Draw unscaled section geometry on an existing axes; retain the full beam line."""
     from matplotlib.collections import LineCollection
-    from eddyson.plot.qcriterion.blade import combined_view_camera
+    from reference_repos.eddyson.src.eddyson.plot.qcriterion.blade import combined_view_camera
 
     if not isinstance(node_stride, (int, np.integer)) or node_stride < 1:
         raise ValueError('Section node stride must be a positive integer')
@@ -167,9 +167,9 @@ def plot_blade_section_qcriterion_snapshot(field_files, nodes, axes, output_file
                                           label, colorbar_label):
     """Pair the blade-body snapshot with the standard hub-relative isometric Q panel."""
     import matplotlib.pyplot as plt
-    from eddyson.plot import settings as plot_settings
-    from eddyson.plot.qcriterion.surface import load_qcriterion_surface
-    from eddyson.plot.qcriterion.views import render_qcriterion_views, create_qcriterion_figure
+    from reference_repos.eddyson.src.eddyson.plot import settings as plot_settings
+    from reference_repos.eddyson.src.eddyson.plot.qcriterion.surface import load_qcriterion_surface
+    from reference_repos.eddyson.src.eddyson.plot.qcriterion.views import render_qcriterion_views, create_qcriterion_figure
 
     surface = load_qcriterion_surface(field_files, combined_options.iso_value).translate(-np.asarray(hub), inplace=False)
     q_options = combined_options.qcriterion

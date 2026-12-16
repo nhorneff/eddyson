@@ -5,7 +5,7 @@ import os
 import subprocess
 from time import perf_counter
 
-from eddyson.performance.meter import power_meter
+from reference_repos.eddyson.src.eddyson.performance.meter import power_meter
 
 
 class gpu_energy_meter(power_meter):
