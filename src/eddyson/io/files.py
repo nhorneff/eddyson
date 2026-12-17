@@ -76,7 +76,8 @@ def write_text(path, text):
 
 def _cleanup_path(path, allowed_root, solver):
     """Require explicit solver ownership before any recursive deletion."""
-    if solver not in {"walberla", "virtualfluids", "kynema", "dwm", "standalone"}:
+    solvers = {solver} if isinstance(solver, str) else set(solver)
+    if not solvers or not solvers <= {"walberla", "virtualfluids", "kynema", "dwm", "standalone"}:
         raise ValueError(f"Cleanup is not allowed for solver: {solver!r}")
     path = Path(path).absolute()
     root = Path(allowed_root).resolve()
@@ -94,7 +95,9 @@ def _cleanup_path(path, allowed_root, solver):
     if not marker.is_file() or marker.is_symlink():
         raise ValueError(f"Raw-data ownership marker required: {marker}")
     ownership = json.loads(marker.read_text())
-    if ownership.get("kind") != "solver_raw" or ownership.get("solver") != solver or ownership.get("preserve"):
+    owned = ownership.get("solver")
+    owned = {owned} if isinstance(owned, str) else set(owned or ())
+    if ownership.get("kind") != "solver_raw" or owned != solvers or ownership.get("preserve"):
         raise ValueError(f"Raw-data ownership does not permit cleanup: {path}")
     # Preflight the entire tree so rejection cannot leave a partly cleared run.
     for directory, children, files in os.walk(path, followlinks=False):
@@ -107,7 +110,9 @@ def _cleanup_path(path, allowed_root, solver):
             if child_marker.is_symlink():
                 raise ValueError(f"Refusing linked ownership marker: {child_marker}")
             child_ownership = json.loads(child_marker.read_text())
-            if child_ownership.get("preserve") or child_ownership.get("solver") != solver or child_ownership.get("kind") != "solver_raw":
+            child_solvers = child_ownership.get("solver")
+            child_solvers = {child_solvers} if isinstance(child_solvers, str) else set(child_solvers or ())
+            if child_ownership.get("preserve") or not child_solvers or not child_solvers <= solvers or child_ownership.get("kind") != "solver_raw":
                 raise ValueError(f"Protected or differently owned raw data: {directory}")
     return path
 
