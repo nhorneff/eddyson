@@ -74,10 +74,29 @@ def write_text(path, text):
     return path
 
 
+def check_directory_idle(path):
+    """Refuse to replace or archive data held open by a local process (Linux)."""
+    path = Path(path).absolute()
+    # Older launchers may not participate in the case writer lock.
+    for process in Path("/proc").iterdir():
+        if not process.name.isdigit():
+            continue
+        try:
+            for descriptor in (process / "fd").iterdir():
+                try:
+                    opened = os.readlink(descriptor).removesuffix(" (deleted)")
+                except OSError:
+                    continue
+                if opened == str(path) or opened.startswith(str(path) + "/"):
+                    raise RuntimeError(f"Raw data is open in PID {process.name}: {opened}")
+        except (PermissionError, FileNotFoundError):
+            continue
+
+
 def _cleanup_path(path, allowed_root, solver):
     """Require explicit solver ownership before any recursive deletion."""
     solvers = {solver} if isinstance(solver, str) else set(solver)
-    if not solvers or not solvers <= {"walberla", "virtualfluids", "kynema", "dwm", "standalone"}:
+    if not solvers or not solvers <= {"walberla", "virtualfluids", "kynema", "dwm", "standalone", "openlb"}:
         raise ValueError(f"Cleanup is not allowed for solver: {solver!r}")
     path = Path(path).absolute()
     root = Path(allowed_root).resolve()
@@ -99,6 +118,7 @@ def _cleanup_path(path, allowed_root, solver):
     owned = {owned} if isinstance(owned, str) else set(owned or ())
     if ownership.get("kind") != "solver_raw" or owned != solvers or ownership.get("preserve"):
         raise ValueError(f"Raw-data ownership does not permit cleanup: {path}")
+    check_directory_idle(path)
     # Preflight the entire tree so rejection cannot leave a partly cleared run.
     for directory, children, files in os.walk(path, followlinks=False):
         for name in children:
@@ -118,11 +138,14 @@ def _cleanup_path(path, allowed_root, solver):
 
 
 def remove_directory(path, allowed_root, *, solver):
-    """Delete an explicitly marked waLBerla, VirtualFluids, Kynema, DWM or standalone raw tree.
+    """Delete marked raw data for the explicitly supplied allowed solver(s).
 
     Callers must inspect ownership before creating .solver-raw.json containing
     {"kind": "solver_raw", "solver": "virtualfluids"} in the selected directory.
     A solver name alone never authorizes deleting an unmarked directory.
+    Allowed providers: walberla, virtualfluids, kynema, dwm, standalone, openlb.
+    The standalone provider covers explicitly authorized turbine-only baselines.
+    A list/tuple supports a comparison containing multiple allowed providers.
     allowed_root must strictly contain the target. Metadata, archives, linked
     targets and nested protected ownership markers are rejected before deletion.
     """
